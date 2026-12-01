@@ -7,7 +7,17 @@ public final class Portal {
     }
 
     public static boolean portalCerrado(LocalDateTime llegada, LocalDateTime inicioIncursion) {
-        throw new UnsupportedOperationException("Misión pendiente");
+        if (llegada.isAfter(inicioIncursion)){
+            throw new IllegalArgumentException();
+        }
+        LocalDateTime lTiempoIntermedio;
+
+        if (llegada == inicioIncursion) {
+            return false;
+        }
+
+        return false;
     }
+
 
 }
