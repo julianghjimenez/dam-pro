@@ -7,16 +7,12 @@ public final class Portal {
     }
 
     public static boolean portalCerrado(LocalDateTime llegada, LocalDateTime inicioIncursion) {
-        if (llegada.isAfter(inicioIncursion)){
+        if ( llegada == null || inicioIncursion == null || llegada.isAfter(inicioIncursion)){
             throw new IllegalArgumentException();
         }
-        LocalDateTime lTiempoIntermedio;
+        LocalDateTime limiteApertura = inicioIncursion.minusHours(12);
+        return llegada.isAfter(limiteApertura);
 
-        if (llegada == inicioIncursion) {
-            return false;
-        }
-
-        return false;
     }
 
 

@@ -7,6 +7,8 @@ public class Aventurero {
 
     public Aventurero(String alias, LocalDate fechaIngreso) {
         throw new UnsupportedOperationException("Misión pendiente");
+
+
     }
 
     public LocalDate inicioMesIngreso() {

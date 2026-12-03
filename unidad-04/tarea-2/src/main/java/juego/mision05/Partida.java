@@ -5,7 +5,10 @@ public final class Partida {
     }
 
     public static void main(String[] args) {
-        // TODO: Ejecuta las acciones del enunciado y muestra los resultados.
-        System.out.println("Misión 05 preparada");
+
+        Familiar familiar1 = new Familiar("Luna","cuervo");
+        System.out.println(familiar1);
+        Familiar familiar2 = new Familiar("Luna", "zorro");
+        System.out.println(familiar2);
     }
 }

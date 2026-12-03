@@ -13,7 +13,7 @@ public final class Botin {
       * @param valoresBotin int array de los valores del botin
      * @param umbralRareza int umbral de rareza
      * @return long con la suma de los valores
-     * @throws  IllegalArgumentException
+     * @throws IllegalArgumentException
      */
     public static long sumarBotinDeElite(int[] valoresBotin, int umbralRareza) {
         if (valoresBotin == null) {
