@@ -13,5 +13,18 @@ public class MisionMarte {
 
         rayo.cambiarArma(new Arma("MISIL", 25));
         System.out.println(rayo.disparar());
+
+        rayo.cambiarArma(new Arma("Julianeitor", 100));
+        System.out.println(rayo.disparar());
+
+        rayo.recibirImpacto();
+        System.out.println(rayo);
+
+        rayo.recibirImpacto();
+        System.out.println(rayo);
+
+        if (rayo.isDestruida()) {
+            System.out.println("Tu nave fue destruida");
+        }
     }
 }
