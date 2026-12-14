@@ -9,12 +9,14 @@ import java.util.Objects;
  * @version 1.0.0
  */
 public class Nave {
-    /** Número máximo de vidas de cualquier nave. */
-    public static final int MAX_VIDAS = 9;
-                            //MAYUSCULAS_MAYUSCULA
+
+
+    public static final int MAX_VIDAS = 9; //MAYUSCULAS_MAYUSCULA
     private String nombre;
     private int vidas;
     private Arma arma;   // composición: la nave TIENE UN arma
+    private Propulsor[] propulsors = new Propulsor[4];
+
 
     /**
      * Crea una nave.
@@ -29,6 +31,7 @@ public class Nave {
         this.nombre = validarNombre(nombre);
         vidas = validarVida(iVidas);
         this.arma = Objects.requireNonNull(arma, "la nave necesita un arma");
+
     }
 
 
@@ -110,9 +113,10 @@ public class Nave {
         return arma;
     }
 
-    /** Resta una vida. Las vidas nunca bajan de 0. */
+    /**
+     * Funcion que resta una vida. Las vidas siempre seran >= 0.
+     */
     public void recibirImpacto() {
-        // TODO 3: resta una vida, pero nunca bajes de 0
         if (vidas < 1){
             return;
         }
@@ -138,10 +142,10 @@ public class Nave {
      * @throws IllegalStateException si la nave está destruida
      */
     public String disparar() {
-        // TODO 5: si la nave está destruida, lanza
-        //         new IllegalStateException("una nave destruida no puede disparar")
-        //         Si no, devuelve nombre + " dispara: " + arma
-        return "";
+        if (isDestruida()){
+            throw new IllegalStateException("Una nave destruida no puede disparar");
+        }
+        return getNombre()+ " dispara: "+ getArma();
     }
 
     /**
@@ -161,8 +165,7 @@ public class Nave {
      */
     @Override
     public String toString() {
-        // TODO 6: devuelve nombre + " | vidas: " + vidas + " | arma: " + arma
-        return super.toString();
+        return getNombre() + " | vidas: "+getVidas() + " | arma: "+getArma();
     }
 
     /**
