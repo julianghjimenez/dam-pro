@@ -31,9 +31,12 @@ public class Nave {
         this.nombre = validarNombre(nombre);
         vidas = validarVida(iVidas);
         this.arma = Objects.requireNonNull(arma, "la nave necesita un arma");
-
+        propulsors = new Propulsor[4];
+        propulsors[0] = new Propulsor(500); //Se esta encargando de sumar de forma automatica
+        propulsors[1] = new Propulsor(1000);
+        propulsors[2] = new Propulsor(2);
+        propulsors[3] = new Propulsor(200);
     }
-
 
     /**
      * Comprueba un número de vidas sin necesitar ninguna nave (método estático).
@@ -193,5 +196,30 @@ public class Nave {
     @Override
     public int hashCode() {
         return Objects.hash(nombre);
+    }
+
+    /**
+     * Funcion que calcula la velocidad de la nave
+     * @return unt con la velocidad actual de la nave
+     */
+    public int velocidad(){
+        int resultado = 0;
+        for (Propulsor propulsor : propulsors) {
+            resultado = resultado + propulsor.getVelocidad();
+        }
+        return resultado;
+    }
+
+    /**
+     * Funcion que apaga un propulsor de la nave
+     * @param iNumeroPropulsor int que indica el propulsor que deseamos apagar
+     * @return boolean true/false se ha sido posible apagar
+     */
+    public boolean apagarPropulsor(int iNumeroPropulsor){
+        if (iNumeroPropulsor < 0 || iNumeroPropulsor >= propulsors.length) {
+            throw  new IllegalStateException("El propulsor indicado es incorrecto");
+        }
+        propulsors[iNumeroPropulsor].setVelocidad(0);
+        return true;
     }
 }
