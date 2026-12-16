@@ -6,6 +6,7 @@ public class NaveBlindada extends Nave {
     public static final int BLINDAJE_MAXIMO = 100;
     public static final int BLINDAJE_MINIMO = 1;
     private int blindaje;
+    private ArmaAsalto armaAsalto;
 
     /**
      * Crea una nave con blindaje.
@@ -21,6 +22,19 @@ public class NaveBlindada extends Nave {
         this.blindaje = BLINDAJE_MAXIMO;
     }
 
+    /**
+     *  Constructor para la nave blindada
+     * @param sNombre String nombre de la nave blindada
+     * @param iVidas int vidas de la nave blindada
+     * @param arma Arma de la nave blindada
+     * @param iBlindaje int blindaje de la nave blindada
+     * @param armaAsalto Arma de asalto de la nave blindada
+     */
+    public NaveBlindada(String sNombre, int iVidas, Arma arma, int iBlindaje, ArmaAsalto armaAsalto) {
+        super(sNombre, iVidas, arma);
+        this.blindaje = iBlindaje;
+        this.armaAsalto = armaAsalto;
+    }
 
     /**
      * Crea una nave con blindaje.
