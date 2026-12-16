@@ -15,12 +15,18 @@ public class NaveBlindada extends Nave {
      * @param iVidas int vidas iniciales, entre 1 y MAX_VIDAS
      * @param arma   arma inicial; no puede ser null
      * @throws IllegalArgumentException si el nombre o las vidas no son válidos
-     * @throws NullPointerException     si el arma es null
+     * @throws NullPointerException  si el arma es null
      */
     public NaveBlindada(String sNombre, int iVidas, Arma arma) {
         super(sNombre, iVidas, arma);
         this.blindaje = BLINDAJE_MAXIMO;
+        Propulsor[] propulsores = new Propulsor[3];
+        propulsores[0] = new Propulsor(500);
+        propulsores[1] = new Propulsor(650);
+        propulsores[2] = new Propulsor(150);
+        this.setPropulsores(propulsores);
     }
+
 
     /**
      *  Constructor para la nave blindada
@@ -31,10 +37,11 @@ public class NaveBlindada extends Nave {
      * @param armaAsalto Arma de asalto de la nave blindada
      */
     public NaveBlindada(String sNombre, int iVidas, Arma arma, int iBlindaje, ArmaAsalto armaAsalto) {
-        super(sNombre, iVidas, arma);
+        this(sNombre, iVidas, arma);
         this.blindaje = iBlindaje;
         this.armaAsalto = armaAsalto;
     }
+
 
     /**
      * Crea una nave con blindaje.
@@ -47,7 +54,7 @@ public class NaveBlindada extends Nave {
      * @throws NullPointerException     si el arma es null
      */
     public NaveBlindada(String sNombre, int iVidas, Arma arma, int iBlindaje) {
-        super(sNombre, iVidas, arma);
+        this(sNombre, iVidas, arma);
         setBlindaje(iBlindaje);
         this.blindaje = iBlindaje;
     }
@@ -64,7 +71,13 @@ public class NaveBlindada extends Nave {
     }
     @Override
     public String toString() {
-        return super.toString() + " | (Blindaje) "+ blindaje;
+        String infoAsalto = "";
+        if (armaAsalto == null) {
+            infoAsalto = "Sin arma de asalto";
+        } else {
+            infoAsalto = armaAsalto.toString();
+        }
+        return super.toString() + "| (Blindaje) " +blindaje + "(Arma de Asalto):"+armaAsalto;
     }
 
 }

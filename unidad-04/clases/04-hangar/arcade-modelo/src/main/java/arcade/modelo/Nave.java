@@ -15,7 +15,8 @@ public class Nave {
     private String nombre;
     private int vidas;
     private Arma arma;   // composición: la nave TIENE UN arma
-    private Propulsor[] propulsors = new Propulsor[4];
+    private Propulsor[] propulsores = new Propulsor[4];
+
 
 
     /**
@@ -31,11 +32,20 @@ public class Nave {
         this.nombre = validarNombre(nombre);
         vidas = validarVida(iVidas);
         this.arma = Objects.requireNonNull(arma, "la nave necesita un arma");
-        propulsors = new Propulsor[4];
-        propulsors[0] = new Propulsor(500); //Se esta encargando de sumar de forma automatica
-        propulsors[1] = new Propulsor(1000);
-        propulsors[2] = new Propulsor(2);
-        propulsors[3] = new Propulsor(200);
+    }
+
+    /**
+     * Constructor de la nave con todas las propiedades
+     * @param sNombre String nombre de la nave
+     * @param iVidas int numero de vidas de la nave
+     * @param arma Arma que es el Arma de la nave
+     * @param propulsores Array de Propulsor de la nave
+     */
+    public Nave(String sNombre, int iVidas, Arma arma, Propulsor[] propulsores) {
+        this.nombre = nombre;
+        this.vidas = vidas;
+        this.arma = arma;
+        this.propulsores = propulsores;
     }
 
     /**
@@ -200,11 +210,11 @@ public class Nave {
 
     /**
      * Funcion que calcula la velocidad de la nave
-     * @return unt con la velocidad actual de la nave
+     * @return int con la velocidad actual de la nave
      */
     public int velocidad(){
         int resultado = 0;
-        for (Propulsor propulsor : propulsors) {
+        for (Propulsor propulsor : propulsores) {
             resultado = resultado + propulsor.getVelocidad();
         }
         return resultado;
@@ -216,10 +226,22 @@ public class Nave {
      * @return boolean true/false se ha sido posible apagar
      */
     public boolean apagarPropulsor(int iNumeroPropulsor){
-        if (iNumeroPropulsor < 0 || iNumeroPropulsor >= propulsors.length) {
+        if (iNumeroPropulsor < 0 || iNumeroPropulsor >= propulsores.length) {
             throw  new IllegalStateException("El propulsor indicado es incorrecto");
         }
-        propulsors[iNumeroPropulsor].setVelocidad(0);
+        propulsores[iNumeroPropulsor].setVelocidad(0);
         return true;
+    }
+
+    protected void setPropulsores(Propulsor[] propulsores) {
+        if (propulsores == null ){
+            throw new IllegalStateException("Los propulsores no pueden ser nulos");
+        }
+        for (int i = 0; i < propulsores.length; i++) {
+            Propulsor propulsor = propulsores[i];
+            if (propulsor == null) {
+                throw new IllegalStateException("El propulsor es nulo");
+            }
+        }
     }
 }
